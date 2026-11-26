@@ -3,6 +3,8 @@
 // Qualquer erro passado por next(err) cai aqui.
 // ============================================================
 
+const { dicaErroBanco } = require('../config/dicas-banco');
+
 // Classe simples para erros com status HTTP definido.
 class ErroApi extends Error {
   constructor(status, mensagem) {
@@ -24,7 +26,13 @@ function tratarErro(err, req, res, next) {
 
   const status = err.status || 500;
   const mensagem = err.status ? err.message : 'Erro interno no servidor.';
-  if (status === 500) console.error('[erro]', err);
+  if (status === 500) {
+    // Mostra primeiro a mensagem principal (e uma dica, se for erro de banco)
+    console.error('\n[erro]', err.message, err.code ? `(codigo ${err.code})` : '');
+    const dica = dicaErroBanco(err);
+    if (dica) console.error('[dica]', dica);
+    else console.error(err);
+  }
   res.status(status).json({ erro: mensagem });
 }
 

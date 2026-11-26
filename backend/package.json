@@ -6,7 +6,8 @@
   "type": "commonjs",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "dev": "node --watch src/server.js",
+    "testar-banco": "node scripts/testar-banco.js"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",

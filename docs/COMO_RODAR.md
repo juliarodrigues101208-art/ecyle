@@ -133,6 +133,17 @@ JWT_SECRET=invente-uma-frase-grande-aqui-sem-espacos
 
 4. Salve (**Ctrl+S**). O arquivo tem que se chamar exatamente `.env` e ficar **dentro da pasta `backend`**.
 
+## Etapa 6.1 — Testar a conexão com o banco
+
+Antes de ligar a API, confira se o `.env` está certo. Dentro da pasta `backend`, rode:
+
+```
+npm install
+npm run testar-banco
+```
+
+Se aparecer **OK! Conectou no banco** e **Tabela usuarios encontrada**, pode seguir. Se aparecer **ERRO**, leia a linha **DICA** logo abaixo: ela diz o que corrigir.
+
 ## Etapa 7 — Ligar a API
 
 Ainda no terminal, dentro da pasta `backend`:
@@ -230,6 +241,8 @@ O `$1` é trocado pelo valor de `id` com segurança. **Nunca** monte SQL juntand
 | `'npm' não é reconhecido…` | Instale o Node.js LTS e feche e abra o VSCode |
 | `…execução de scripts foi desabilitada neste sistema` (PowerShell) | No terminal, clique na setinha ao lado do **+** e escolha **Command Prompt**. Rode o comando de novo lá |
 | `[db] Atencao: DATABASE_URL nao definida` | O `.env` está no lugar errado ou com nome errado. Tem que ser `backend/.env` (não `.env.txt`, não na pasta de fora) |
+| Teste dá **500 — Erro interno no servidor** | Olhe o terminal da API: a linha `[erro]` mostra a causa e a linha `[dica]` diz o que fazer. Ou rode `npm run testar-banco` |
+| `Tenant or user not found` | O usuário ou o endereço da `DATABASE_URL` estão errados. Copie de novo a URI **inteira** em **Connect → Session pooler**: o usuário tem que ser `postgres.SEU-PROJETO` (com ponto), não só `postgres` |
 | `password authentication failed` | Senha errada na `DATABASE_URL`, ou ficaram os colchetes `[ ]`. Refaça a Etapa 5 ou troque a senha no Supabase |
 | `getaddrinfo ENOTFOUND` ou `timeout` | Confira a internet e se copiou a URI do **Session pooler**. Se a rede bloquear, teste em outra rede (ex.: roteador do celular) |
 | `relation "usuarios" does not exist` | As tabelas não foram criadas: refaça a Etapa 4 |
