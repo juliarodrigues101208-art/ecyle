@@ -1,8 +1,10 @@
-### E-CYCLE — AUTENTICACAO (cadastro e login)
-@url = http://localhost:3000/api
+### E-CYCLE — AUTENTICAÇÃO (cadastro e login)
+@baseUrl = http://localhost:3000/api
+@token = {{login.response.body.token}}
 
-### Cadastrar cliente (cria como 'comum')
-POST {{url}}/auth/register
+### 1. Cadastrar cliente (cria como 'comum')
+# @name register
+POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
 {
@@ -12,9 +14,9 @@ Content-Type: application/json
   "telefone": "(11) 97777-0000"
 }
 
-### Login (guarda o token da resposta na variavel "login")
+### 2. Login (captura o token automaticamente)
 # @name login
-POST {{url}}/auth/login
+POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
@@ -22,6 +24,7 @@ Content-Type: application/json
   "senha": "admin123"
 }
 
-### Usar o token: ver o proprio perfil
-GET {{url}}/perfil
-Authorization: Bearer {{login.response.body.token}}
+### 3. Ver o próprio perfil (requer autenticação)
+# @name getPerfil
+GET {{baseUrl}}/perfil
+Authorization: Bearer {{token}}
