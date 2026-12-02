@@ -126,3 +126,8 @@ e-cycle/
 
 Pontos = peso (kg) × 10. Nível sobe a cada 100 pontos.
 Ajustável em `backend/src/services/entregas.service.js`.
+
+## Integrantes
+
+-Júlia Rodrigues de Morais
+-Roberto Carlos Eugenio Junior
